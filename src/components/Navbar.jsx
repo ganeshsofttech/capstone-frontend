@@ -1,0 +1,148 @@
+import { NavLink } from "react-router-dom";
+import { useEffect, useState } from "react";
+// import logoutIcon from "../assets/logoutIcon.png";
+import logoutIcon from "../assets/logoutIcon.png"
+export default function Navbar() {
+  const [token, setToken] = useState(localStorage.getItem("token"));
+  const user = JSON.parse(localStorage.getItem("user"));
+
+  useEffect(() => {
+    const updateToken = () => {
+      setToken(localStorage.getItem("token"));
+    };
+
+    window.addEventListener("storage", updateToken);
+
+    return () => {
+      window.removeEventListener("storage", updateToken);
+    };
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    window.location.href = "/";
+  };
+
+  return (
+    <nav className="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+      <div className="container">
+        <NavLink className="navbar-brand fw-bold" to="/home">
+          🍽 Capstone
+        </NavLink>
+
+        <button
+          className="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarContent"
+        >
+          <span className="navbar-toggler-icon"></span>
+        </button>
+
+        <div className="collapse navbar-collapse" id="navbarContent">
+          {token && (
+            <>
+              <ul className="navbar-nav me-auto">
+                <li className="nav-item">
+                  <NavLink className="nav-link" to="/home">
+                    Home
+                  </NavLink>
+                </li>
+
+                {user?.role === "Admin" ? (
+                  <>
+                    <li className="nav-item">
+                      <NavLink className="nav-link" to="/menuManagement">
+                        Menu Management
+                      </NavLink>
+                    </li>
+
+                    <li className="nav-item">
+                      <NavLink className="nav-link" to="/ordersManagement">
+                        Orders
+                      </NavLink>
+                    </li>
+
+                    <li className="nav-item">
+                      <NavLink
+                        className="nav-link"
+                        to="/reservationsManagement"
+                      >
+                        Reservations
+                      </NavLink>
+                    </li>
+
+                    <li className="nav-item">
+                      <NavLink className="nav-link" to="/feedbackManagement">
+                        Feedback
+                      </NavLink>
+                    </li>
+                  </>
+                ) : (
+                  <>
+                    <li className="nav-item">
+                      <NavLink className="nav-link" to="/menu">
+                        Menu
+                      </NavLink>
+                    </li>
+
+                    <li className="nav-item">
+                      <NavLink className="nav-link" to="/orders">
+                        Orders
+                      </NavLink>
+                    </li>
+
+                    <li className="nav-item">
+                      <NavLink className="nav-link" to="/reservations">
+                        Reservations
+                      </NavLink>
+                    </li>
+
+                    <li className="nav-item">
+                      <NavLink className="nav-link" to="/feedback">
+                        Feedback
+                      </NavLink>
+                    </li>
+                  </>
+                )}
+              </ul>
+
+              <div className="d-flex align-items-center">
+                <span className="text-white me-3">
+                  Welcome, <strong>{user?.name}</strong>
+                  <span className="badge bg-primary ms-2">{user?.role}</span>
+                </span>
+
+                <button
+                  className="btn btn-outline-light btn-sm"
+                  onClick={handleLogout}
+                  title="Logout"
+                >
+                  {/* {logoutIcon} */}
+                  Logout
+                </button>
+              </div>
+            </>
+          )}
+
+          {!token && (
+            <ul className="navbar-nav ms-auto">
+              <li className="nav-item">
+                <NavLink className="nav-link" to="/">
+                  Login
+                </NavLink>
+              </li>
+
+              <li className="nav-item">
+                <NavLink className="nav-link" to="/register">
+                  Register
+                </NavLink>
+              </li>
+            </ul>
+          )}
+        </div>
+      </div>
+    </nav>
+  );
+}

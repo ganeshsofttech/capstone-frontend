@@ -1,7 +1,7 @@
 import { NavLink } from "react-router-dom";
 import { useEffect, useState } from "react";
-// import logoutIcon from "../assets/logoutIcon.png";
-import logoutIcon from "../assets/logoutIcon.png"
+import logoutIcon from "../assets/logoutIcon.png";
+
 export default function Navbar() {
   const [token, setToken] = useState(localStorage.getItem("token"));
   const user = JSON.parse(localStorage.getItem("user"));

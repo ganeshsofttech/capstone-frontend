@@ -36,7 +36,7 @@ const Register = () => {
           name: "",
           email: "",
           password: "",
-          role: "Employee",
+          role: "Customer",
         });
         navigate("/login");
       })

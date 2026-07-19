@@ -4,7 +4,7 @@ import { getMyReservations } from "../features/reservations/reservationSlice";
 
 import ReservationCard from "../components/ReservationCard";
 import ReservationForm from "./ReservationForm";
-
+import API from "../api/axios";
 function Reservations() {
   const dispatch = useDispatch();
 
@@ -13,7 +13,15 @@ function Reservations() {
   useEffect(() => {
     dispatch(getMyReservations());
   }, [dispatch]);
+  const handleCancelReservation = async (id) => {
+    try {
+      await API.put(`/api/reservations/${id}/cancel`);
 
+      dispatch(getMyReservations());
+    } catch (error) {
+      alert(error.response?.data?.message || "Failed to cancel reservation");
+    }
+  };
   return (
     <div className="container py-5">
       <div className="row">
@@ -46,8 +54,8 @@ function Reservations() {
               ) : (
                 <div className="row">
                   {reservations.map((reservation) => (
-                    <div className="col-md-6 mb-3" key={reservation._id}>
-                      <ReservationCard reservation={reservation} />
+                    <div className="col-md-6 mb-4" key={reservation._id}>
+                      <ReservationCard reservation={reservation} onCancel={handleCancelReservation}/>
                     </div>
                   ))}
                 </div>

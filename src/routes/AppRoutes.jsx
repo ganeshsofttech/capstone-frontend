@@ -16,7 +16,7 @@ import MenuManagement from "../pages/admin/MenuManagement";
 import FeedbackManagement from "../pages/admin/FeedbackManagement";
 import OrderManagement from "../pages/admin/OrderManagement";
 import ReservationManagement from "../pages/admin/ReservationManagement";
-
+import UserManagement from "../pages/admin/UsersManagement";
 export default function AppRoutes() {
   return (
     <Routes>
@@ -49,8 +49,12 @@ export default function AppRoutes() {
       <Route path="/feedback" element={<Feedback />} />
       <Route path="/menuManagement" element={<MenuManagement />} />
       <Route path="/ordersManagement" element={<OrderManagement />} />
-      <Route path="/reservationsManagement" element={<ReservationManagement />} />
+      <Route
+        path="/reservationsManagement"
+        element={<ReservationManagement />}
+      />
       <Route path="/feedbackManagement" element={<FeedbackManagement />} />
+      <Route path="/usersManagement" element={<UserManagement />} />
       <Route
         path="/admin1"
         element={

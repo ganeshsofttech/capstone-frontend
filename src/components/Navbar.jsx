@@ -78,6 +78,11 @@ export default function Navbar() {
                         Feedback
                       </NavLink>
                     </li>
+                    <li className="nav-item">
+                      <NavLink className="nav-link" to="/usersManagement">
+                        Users
+                      </NavLink>
+                    </li>
                   </>
                 ) : (
                   <>
@@ -108,7 +113,7 @@ export default function Navbar() {
                 )}
               </ul>
 
-              <div className="d-flex align-items-center">
+              <div className="ms-auto d-flex align-items-center text-nowrap">
                 <span className="text-white me-3">
                   Welcome, <strong>{user?.name}</strong>
                   <span className="badge bg-primary ms-2">{user?.role}</span>
@@ -117,9 +122,7 @@ export default function Navbar() {
                 <button
                   className="btn btn-outline-light btn-sm"
                   onClick={handleLogout}
-                  title="Logout"
                 >
-                  {/* {logoutIcon} */}
                   Logout
                 </button>
               </div>

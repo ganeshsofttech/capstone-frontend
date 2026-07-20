@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { createReservation } from "../features/reservations/reservationSlice";
 
@@ -11,10 +11,10 @@ function ReservationForm() {
     tableNumber: "",
     guests: 1,
   });
-
+  // const { error, success, loading } = useSelector((state) => state.reservation);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-
+  const [success, setSuccess] = useState("");
   const handleChange = (e) => {
     setError("");
 
@@ -24,6 +24,16 @@ function ReservationForm() {
     });
   };
 
+  useEffect(() => {
+    if (error || success) {
+      const timer = setTimeout(() => {
+        setError("");
+        setSuccess("");
+      }, 3000);
+
+      return () => clearTimeout(timer);
+    }
+  }, [error, success]);
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -42,7 +52,7 @@ function ReservationForm() {
     try {
       setLoading(true);
 
-      await dispatch(
+      const result = await dispatch(
         createReservation({
           ...formData,
           tableNumber: Number(formData.tableNumber),
@@ -50,7 +60,7 @@ function ReservationForm() {
         }),
       ).unwrap();
 
-      alert("Reservation booked successfully!");
+      setSuccess("Reservation booked successfully!");
 
       setFormData({
         date: "",
@@ -76,7 +86,7 @@ function ReservationForm() {
 
             <div className="card-body p-4">
               {error && <div className="alert alert-danger">{error}</div>}
-
+              {success && <div className="alert alert-success">{success}</div>}
               <form onSubmit={handleSubmit}>
                 <div className="mb-3">
                   <label className="form-label">Reservation Date</label>

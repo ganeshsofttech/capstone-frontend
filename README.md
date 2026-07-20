@@ -1,56 +1,82 @@
-https://docs.google.com/document/d/1nASfCGtePeVVl0SDHkO-ePFy1npfez-Z/edit
-ubuntu@ip-172-31-41-201:~$ history
+# Smart Restaurant Management System
 
-    1  clear
-    2  sudo apt update
-    3  sudo apt install docker.* -y
-    4  docker --version
-    5  docker images
-    6  sudo docker images
-    7  history
-    
-    sudo usermod -aG docker $USER
-    newgrp docker
- 
-   44 docker search hello-world
-   45  docker pull ubuntu
-   47  docker pull ubuntu:20.04
-   48  docker images
-   49  clear
-   50  #docker run command
-   51  #docker run <run-mode> -n <container-name> -e <env> -p <port> <image-name>
-   55  docker run -it -d --name demo-container ubuntu
-   56  docker ps -a
-   57  docker images
-   59  docker run -it -d --name container-new ubuntu:18.04
+## Project Overview
 
-   66  #Docker lifecycle 02
-   67  #Docker container --> Make Changes --> Commit --> Image --> COntainer(s)
-   68  docker ps
-   69  #Command to get inside the container
-   70  docker exec -it 57ad911b443b bash
-   71  docker ps
-   72  docker commit 57ad911b443b custom-apache2
-   73  docker images
-   74  docker run -it -d --name new-apache custom-apache2:latest
-   75  docker ps -a
-   76  docker exec -it e61445874af8 bash
-   77  history
+The Smart Restaurant Management System is a cloud-native web application designed to modernize restaurant operations. The platform allows customers to browse menus, reserve tables, place food orders, and submit feedback, while administrators manage all restaurant activities through a secure admin dashboard.
 
-Dockerfile  - content
-FROM ubuntu
-RUN apt update
-RUN apt install apache2 -y
-#COPY source destination
-COPY . /var/www/html/
-#ENTRYPOINT = Commands to execute during container start time
-ENTRYPOINT apachectl -D FOREGROUND
+---
 
-touch index.html - for creating a file
-nano index.html  - for writing content in file
-mkdir demo  - for creating a folder
-docker build -t webapp:1.1 - for building images
-docker run -it -d --name webapp-container1 -p 80:80 webapp:1.1 --- -i keeps STDIN open , -t - provide terminal interface inside container, -d- Runs container in the background, --name-Assign a custom name to the container. 
-docker stop webapp-container - to stop container
-docker logs webapp-container - to check logs
-docker rm webapp-container - to remove container
+## Features
+
+### 1. User Authentication
+- Customer registration and login
+- JWT-based authentication and authorization
+- Role-based access control (Customer/Admin)
+- Protected routes
+- Secure password management
+- User data stored in MongoDB
+
+### 2. Menu Management
+- Responsive user interface built with React
+- Browse available menu items
+- Search and filter functionality
+- Admin CRUD operations for menu management
+- MongoDB-powered menu storage
+
+### 3. Order Management
+- Place food orders online
+- View order history
+- Track order status
+- Admin order status management:
+  - Preparing
+  - Ready
+  - Delivered
+- State management using Redux
+
+### 4. Table Reservation
+- Reserve tables by selecting date and time
+- View reservation details
+- Manage reservations
+- Client-side and server-side validation
+- MongoDB reservation storage
+
+### 5. Customer Feedback
+- Submit ratings and reviews
+- Display customer feedback
+- Feedback management by administrators
+- REST API-based CRUD operations
+
+### 6. Admin Dashboard
+- User management
+- Menu management
+- Order management
+- Reservation management
+- Feedback management
+- Secure admin-only access using JWT middleware
+
+---
+
+## Technology Stack
+
+### Frontend
+- React.js
+- Redux Toolkit
+- React Router
+- Axios
+- Bootstrap / Material UI
+
+### Backend
+- Node.js
+- Express.js
+- JWT Authentication
+- RESTful APIs
+
+### Database
+- MongoDB
+- Mongoose ODM
+
+### DevOps & Deployment
+- Docker
+- Docker Compose
+- GitHub Actions
+- Cloud Deployment

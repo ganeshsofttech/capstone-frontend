@@ -4,7 +4,7 @@ import API from "../../api/axios";
 export default function FeedbackManagement() {
   const [feedbacks, setFeedbacks] = useState([]);
   const [loading, setLoading] = useState(true);
-
+  const [comments, setComments] = useState({});
   const fetchFeedbacks = async () => {
     try {
       const { data } = await API.get("/api/feedback");
@@ -37,7 +37,25 @@ export default function FeedbackManagement() {
       alert(error.response?.data?.message || "Failed to delete feedback");
     }
   };
+  const handleCommentSave = async (id) => {
+    try {
+      const { data } = await API.put(`/api/feedback/${id}/comment`, {
+        adminComment: comments[id],
+      });
 
+      setFeedbacks((prev) =>
+        prev.map((feedback) =>
+          feedback._id === id
+            ? { ...feedback, adminComment: data.feedback.adminComment }
+            : feedback,
+        ),
+      );
+
+      alert("Comment saved successfully");
+    } catch (error) {
+      alert(error.response?.data?.message || "Failed to save comment");
+    }
+  };
   const renderStars = (rating) => {
     return "⭐".repeat(rating);
   };
@@ -72,6 +90,7 @@ export default function FeedbackManagement() {
                     <th>Feedback ID</th>
                     <th>Rating</th>
                     <th>Review</th>
+                    <th>Admin Comment</th>
                     <th>Created On</th>
                     <th>Action</th>
                   </tr>
@@ -104,7 +123,36 @@ export default function FeedbackManagement() {
                           {feedback.review}
                         </div>
                       </td>
+                      <td style={{ minWidth: "250px" }}>
+                        {feedback.adminComment ? (
+                          <div className="alert alert-success p-2 mb-2">
+                            {feedback.adminComment}
+                          </div>
+                        ) : (
+                          <>
+                            <textarea
+                              className="form-control mb-2"
+                              rows="2"
+                              placeholder="Add admin comment..."
+                              value={comments[feedback._id] || ""}
+                              onChange={(e) =>
+                                setComments({
+                                  ...comments,
+                                  [feedback._id]: e.target.value,
+                                })
+                              }
+                            />
 
+                            <button
+                              className="btn btn-success btn-sm"
+                              onClick={() => handleCommentSave(feedback._id)}
+                              disabled={!comments[feedback._id]?.trim()}
+                            >
+                              Save Comment
+                            </button>
+                          </>
+                        )}
+                      </td>
                       <td>{new Date(feedback.createdAt).toLocaleString()}</td>
 
                       <td>

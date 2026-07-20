@@ -1,10 +1,11 @@
 import { NavLink } from "react-router-dom";
 import { useEffect, useState } from "react";
 import logoutIcon from "../assets/logoutIcon.png";
-
+import { useSelector } from "react-redux";
 export default function Navbar() {
   const [token, setToken] = useState(localStorage.getItem("token"));
   const user = JSON.parse(localStorage.getItem("user"));
+  const cartItems = useSelector((state) => state.cart.items);
 
   useEffect(() => {
     const updateToken = () => {
@@ -28,7 +29,7 @@ export default function Navbar() {
     <nav className="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
       <div className="container">
         <NavLink className="navbar-brand fw-bold" to="/home">
-          🍽 Capstone
+           Capstone
         </NavLink>
 
         <button
@@ -107,6 +108,12 @@ export default function Navbar() {
                     <li className="nav-item">
                       <NavLink className="nav-link" to="/feedback">
                         Feedback
+                      </NavLink>
+                    </li>
+
+                    <li className="nav-item">
+                      <NavLink to="/cart" className="nav-link">
+                        🛒 Cart ({cartItems.length})
                       </NavLink>
                     </li>
                   </>

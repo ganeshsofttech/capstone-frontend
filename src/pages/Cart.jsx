@@ -1,0 +1,115 @@
+import { useDispatch, useSelector } from "react-redux";
+
+import {
+  increaseQuantity,
+  decreaseQuantity,
+  removeFromCart,
+  clearCart,
+} from "../features/cart/cartSlice";
+
+import { placeOrder } from "../features/orders/orderSlice";
+
+function Cart() {
+  const dispatch = useDispatch();
+
+  const cart = useSelector((state) => state.cart.items);
+
+  const handlePlaceOrder = async () => {
+    try {
+      const orderData = {
+        items: cart.map((item) => ({
+          menuId: item.menuId,
+          quantity: item.quantity,
+        })),
+      };
+
+      await dispatch(placeOrder(orderData)).unwrap();
+
+      alert("Order placed successfully");
+
+      dispatch(clearCart());
+    } catch (error) {
+      alert("Failed to place order");
+    }
+  };
+
+  const totalAmount = cart.reduce(
+    (total, item) => total + item.price * item.quantity,
+    0,
+  );
+
+  return (
+    <div className="container py-4">
+      <h2 className="mb-4">🛒 Items Cart</h2>
+
+      {cart.length === 0 ? (
+        <div className="alert alert-info">Your cart is empty.</div>
+      ) : (
+        <>
+          {cart.map((item) => (
+            <div key={item.menuId} className="card mb-3 shadow-sm">
+              <div className="card-body d-flex justify-content-between align-items-center">
+                <div>
+                  <h5>{item.name}</h5>
+
+                  <small>₹{item.price} each</small>
+                </div>
+
+                <div className="d-flex align-items-center">
+                  <button
+                    className="btn btn-warning btn-sm"
+                    onClick={() => dispatch(decreaseQuantity(item.menuId))}
+                  >
+                    -
+                  </button>
+
+                  <span className="mx-3 fw-bold">{item.quantity}</span>
+
+                  <button
+                    className="btn btn-success btn-sm"
+                    onClick={() => dispatch(increaseQuantity(item.menuId))}
+                  >
+                    +
+                  </button>
+
+                  <button
+                    className="btn btn-danger btn-sm ms-3"
+                    onClick={() => dispatch(removeFromCart(item.menuId))}
+                  >
+                    Remove
+                  </button>
+                </div>
+
+                <div>
+                  <strong>₹{item.price * item.quantity}</strong>
+                </div>
+              </div>
+            </div>
+          ))}
+
+          <div className="card shadow">
+            <div className="card-body">
+              <h3 className="text-success">Total: ₹{totalAmount}</h3>
+
+              <button
+                className="btn btn-success me-2"
+                onClick={handlePlaceOrder}
+              >
+                Place Order
+              </button>
+
+              <button
+                className="btn btn-outline-danger"
+                onClick={() => dispatch(clearCart())}
+              >
+                Clear Cart
+              </button>
+            </div>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+export default Cart;

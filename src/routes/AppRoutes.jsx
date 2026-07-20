@@ -17,6 +17,7 @@ import FeedbackManagement from "../pages/admin/FeedbackManagement";
 import OrderManagement from "../pages/admin/OrderManagement";
 import ReservationManagement from "../pages/admin/ReservationManagement";
 import UserManagement from "../pages/admin/UsersManagement";
+import Cart from "../pages/Cart";
 export default function AppRoutes() {
   return (
     <Routes>
@@ -47,32 +48,55 @@ export default function AppRoutes() {
       />
 
       <Route path="/feedback" element={<Feedback />} />
-      <Route path="/menuManagement" element={<MenuManagement />} />
-      <Route path="/ordersManagement" element={<OrderManagement />} />
-      <Route
-        path="/reservationsManagement"
-        element={<ReservationManagement />}
-      />
-      <Route path="/feedbackManagement" element={<FeedbackManagement />} />
-      <Route path="/usersManagement" element={<UserManagement />} />
-      <Route
-        path="/admin1"
-        element={
-          <ProtectedRoute role="Admin">
-            <Dashboard />
-          </ProtectedRoute>
-        }
-      >
-        <Route path="users" element={<Reservations />} />
 
-        <Route path="menu" element={<Reservations />} />
+<Route path="/cart" element={<Cart />} />
 
-        <Route path="orders" element={<Reservations />} />
+        <Route
+          path="/menuManagement"
+          element={
+            <ProtectedRoute role="Admin">
+              <MenuManagement />
+            </ProtectedRoute>
+          }
+        />
 
-        <Route path="reservations" element={<Reservations />} />
+        <Route
+          path="/ordersManagement"
+          element={
+            <ProtectedRoute role="Admin">
+              <OrderManagement />
+            </ProtectedRoute>
+          }
+        />
 
-        <Route path="feedback" element={<Reservations />} />
-      </Route>
+        <Route
+          path="/reservationsManagement"
+          element={
+            <ProtectedRoute role="Admin">
+              <ReservationManagement />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/feedbackManagement"
+          element={
+            <ProtectedRoute role="Admin">
+              <FeedbackManagement />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/usersManagement"
+          element={
+            <ProtectedRoute role="Admin">
+              <UserManagement />
+            </ProtectedRoute>
+          }
+        />
+
+      
     </Routes>
   );
 }

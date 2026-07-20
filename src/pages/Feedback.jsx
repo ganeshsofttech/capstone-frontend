@@ -170,7 +170,15 @@ function Feedback() {
                       </div>
 
                       <p className="mb-3">{feedback.review}</p>
-
+                      {feedback.adminComment && (
+                        <div className="border-start border-success border-4 bg-light p-3 rounded">
+                          <h6 className="text-success mb-1">
+                            <i className="bi bi-chat-left-text"></i> Admin
+                            Response
+                          </h6>
+                          <p className="mb-0">{feedback.adminComment}</p>
+                        </div>
+                      )}
                       <div>
                         <button
                           className="btn btn-outline-warning btn-sm me-2"

@@ -27,27 +27,53 @@ export default function MenuManagement() {
     fetchMenus();
   }, []);
 
-const handleChange = (e) => {
-  const { name, value, type, checked } = e.target;
+  const handleChange = (e) => {
+    const { name, value, type, checked } = e.target;
 
-  setFormData({
-    ...formData,
-   [e.target.name]: e.target.value,
-  });
-};
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const menuData = new FormData();
 
+    menuData.append("name", formData.name);
+    menuData.append("description", formData.description);
+    menuData.append("price", formData.price);
+    menuData.append("category", formData.category);
+    menuData.append("availability", formData.availability);
+
+    if (formData.image) {
+      menuData.append("image", formData.image);
+    }
     try {
+      // if (editingId) {
+      //   await API.put(`/api/menu/${editingId}`, formData);
+      //   alert("Menu updated successfully");
+      // } else {
+      //   await API.post("/api/menu", formData);
+      //   alert("Menu created successfully");
+      // }
       if (editingId) {
-        await API.put(`/api/menu/${editingId}`, formData);
+        await API.put(`/api/menu/${editingId}`, menuData, {
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
+        });
+
         alert("Menu updated successfully");
       } else {
-        await API.post("/api/menu", formData);
+        await API.post("/api/menu", menuData, {
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
+        });
+
         alert("Menu created successfully");
       }
-
       resetForm();
       fetchMenus();
     } catch (error) {
@@ -70,7 +96,7 @@ const handleChange = (e) => {
 
   const handleDelete = async (id) => {
     const confirmDelete = window.confirm(
-      "Are you sure you want to delete this menu item?"
+      "Are you sure you want to delete this menu item?",
     );
 
     if (!confirmDelete) return;
@@ -152,12 +178,24 @@ const handleChange = (e) => {
         </div>
 
         <div className="mb-2">
-          <input
+          {/* <input
             type="text"
             name="image"
             placeholder="Image URL"
             value={formData.image}
             onChange={handleChange}
+            className="form-control"
+          /> */}
+          <input
+            type="file"
+            name="image"
+            accept="image/*"
+            onChange={(e) =>
+              setFormData({
+                ...formData,
+                image: e.target.files[0],
+              })
+            }
             className="form-control"
           />
         </div>
@@ -171,9 +209,7 @@ const handleChange = (e) => {
             className="form-check-input"
           />
 
-          <label className="form-check-label">
-            Available
-          </label>
+          <label className="form-check-label">Available</label>
         </div>
 
         <button type="submit" className="btn btn-primary me-2">

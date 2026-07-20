@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-
+import Cart from "../pages/Cart";
 import { getMenus } from "../features/menu/menuSlice";
 import MenuCard from "../components/MenuCard";
 import { placeOrder } from "../features/orders/orderSlice";
+import { addToCart } from "../features/cart/cartSlice";
+import { Link } from "react-router-dom";
 function Menu() {
   const dispatch = useDispatch();
 
@@ -13,7 +15,7 @@ function Menu() {
     dispatch(getMenus());
   }, [dispatch]);
 
-  const handleAddToCart = (item) => {
+  const handleAddToCart1 = (item) => {
     const existingItem = cart.find((cartItem) => cartItem.menuId === item._id);
     if (existingItem) {
       setCart(
@@ -37,6 +39,9 @@ function Menu() {
         },
       ]);
     }
+  };
+  const handleAddToCart = (item) => {
+    dispatch(addToCart(item));
   };
   const handlePlaceOrder = async () => {
     try {
@@ -66,6 +71,18 @@ function Menu() {
             : item,
         )
         .filter((item) => item.quantity > 0),
+    );
+  };
+  const handleIncreaseQuantity = (menuId) => {
+    setCart((prev) =>
+      prev.map((item) =>
+        item.menuId === menuId
+          ? {
+              ...item,
+              quantity: item.quantity + 1,
+            }
+          : item,
+      ),
     );
   };
   const handleClearCart = () => {
@@ -139,7 +156,15 @@ function Menu() {
         </div>
       </div> */}
       {/* Cart Section */}
-      <div className="card shadow-lg border-0 mb-5">
+      {/* <Cart
+        cart={cart}
+        onIncreaseQuantity={handleIncreaseQuantity}
+        onDecreaseQuantity={handleDecreaseQuantity}
+        onRemoveFromCart={handleRemoveFromCart}
+        onPlaceOrder={handlePlaceOrder}
+        onClearCart={handleClearCart}
+      /> */}
+      {/* <div className="card shadow-lg border-0 mb-5">
         <div className="card-header bg-success text-white d-flex justify-content-between align-items-center">
           <h4 className="mb-0">🛒 Items Cart</h4>
 
@@ -225,7 +250,7 @@ function Menu() {
             </>
           )}
         </div>
-      </div>
+      </div> */}
        {/* Menu Grid */}
       {loading ? (
         <h4>Loading Menu...</h4>

@@ -23,10 +23,26 @@ function ReservationCard({ reservation, onCancel }) {
           <strong>👥 Guests:</strong> {reservation.guests}
         </p>
 
-        <p className="mb-3">
+        {/* <p className="mb-3">
           <strong>Status:</strong>{" "}
           <span className={`badge ${isCancelled ? "bg-danger" : "bg-success"}`}>
             {reservation.status || "Active"}
+          </span>
+        </p> */}
+        <p>
+          <strong>Reservation Status:</strong>{" "}
+          <span
+            className={`badge ${
+              reservation.reservationStatus === "Pending"
+                ? "bg-warning"
+                : reservation.reservationStatus === "Confirmed"
+                  ? "bg-success"
+                  : reservation.reservationStatus === "Cancelled"
+                    ? "bg-danger"
+                    : "bg-primary"
+            }`}
+          >
+            {reservation.reservationStatus}
           </span>
         </p>
       </div>

@@ -21,6 +21,19 @@ export default function ReservationManagement() {
     fetchReservations();
   }, []);
 
+  const handleStatusChange = async (id, status) => {
+    try {
+      await API.put(`/api/reservations/${id}/reservationStatus`, { status });
+      fetchReservations();
+      setReservations((prev) =>
+        prev.map((reservation) =>
+          reservation._id === id ? { ...reservation, status } : reservation,
+        ),
+      );
+    } catch (error) {
+      alert("Failed to update status");
+    }
+  };
   return (
     <div className="container py-4">
       <div className="card shadow border-0">
@@ -53,6 +66,8 @@ export default function ReservationManagement() {
                     <th>Time</th>
                     <th>Table No.</th>
                     <th>Guests</th>
+                    <th>Status</th>
+                    <th>Action</th>
                   </tr>
                 </thead>
 
@@ -80,6 +95,35 @@ export default function ReservationManagement() {
                           {reservation.guests} Guest
                           {reservation.guests > 1 ? "s" : ""}
                         </span>
+                      </td>
+                      <td>
+                        <span
+                          className={`badge ${
+                            reservation.reservationStatus === "Pending"
+                              ? "bg-warning"
+                              : reservation.reservationStatus === "Confirmed"
+                                ? "bg-success"
+                                : reservation.reservationStatus === "Cancelled"
+                                  ? "bg-danger"
+                                  : "bg-primary"
+                          }`}
+                        >
+                          {reservation.reservationStatus}
+                        </span>
+                      </td>
+                      <td>
+                        <select
+                          className="form-select form-select-sm"
+                          value={reservation.reservationStatus}
+                          onChange={(e) =>
+                            handleStatusChange(reservation._id, e.target.value)
+                          }
+                        >
+                          <option value="Pending">Pending</option>
+                          <option value="Confirmed">Confirmed</option>
+                          <option value="Cancelled">Cancelled</option>
+                          <option value="Completed">Completed</option>
+                        </select>
                       </td>
                     </tr>
                   ))}

@@ -1,10 +1,22 @@
 import "../css/MenuCard.css";
-
+import pizza from "../assets/pizza.jpg";
 function MenuCard({ item, onOrder }) {
   return (
     <div className="menu-card">
       {/* {item.image && <img src={item.image} alt={item.name} />} */}
+      <img
+        // src={pizza}
+        // src = {`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/uploads/pizza.jpg`}
+        src = {`${import.meta.env.VITE_API_URL || "http://localhost:5000"}${item.image}`}
+        alt={item.name}
+        className="img-fluid w-100"
+        style={{
+          height: "220px",
+          objectFit: "cover",
+        }}
+      />
 
+      {/* <img src={pizza} width="300px" height="300px" /> */}
       <div className="menu-content">
         <h3>{item.name}</h3>
 

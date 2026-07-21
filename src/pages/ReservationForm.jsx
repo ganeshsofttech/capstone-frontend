@@ -81,7 +81,7 @@ function ReservationForm() {
         <div className="col-lg-12 col-md-8">
           <div className="card shadow border-0 rounded-4">
             <div className="card-header bg-success text-white text-center py-3">
-              <h3 className="mb-0">🍽 Table Reservation</h3>
+              <h4 className="mb-0">Table Reservation</h4>
             </div>
 
             <div className="card-body p-4">

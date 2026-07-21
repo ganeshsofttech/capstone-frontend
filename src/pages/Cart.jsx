@@ -40,7 +40,7 @@ function Cart() {
 
   return (
     <div className="container py-4">
-      <h2 className="mb-4">🛒 Items Cart</h2>
+      <h3 className="mb-4 text-center">🛒 Items Cart</h3>
 
       {cart.length === 0 ? (
         <div className="alert alert-info">Your cart is empty.</div>
@@ -92,14 +92,14 @@ function Cart() {
               <h3 className="text-success">Total: ₹{totalAmount}</h3>
 
               <button
-                className="btn btn-success me-2"
+                className="btn btn-success me-2 mt-3" style={{ width: "auto" }}
                 onClick={handlePlaceOrder}
               >
                 Place Order
               </button>
 
               <button
-                className="btn btn-outline-danger"
+                className="btn btn-outline-danger mt-3" style={{ width: "auto" }}
                 onClick={() => dispatch(clearCart())}
               >
                 Clear Cart

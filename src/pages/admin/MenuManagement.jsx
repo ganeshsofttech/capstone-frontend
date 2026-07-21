@@ -226,7 +226,7 @@ export default function MenuManagement() {
                 </div>
 
                 <div className="d-flex gap-2">
-                  <button type="submit" className="btn btn-primary">
+                  <button type="submit" className="btn btn-primary" style={{ width: "auto" }}>
                     {editingId ? "Update Menu" : "Add Menu"}
                   </button>
 

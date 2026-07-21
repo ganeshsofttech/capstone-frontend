@@ -90,7 +90,7 @@ function Menu() {
   };
   return (
     <div className="container py-4">
-      <h2 className="mb-4">Restaurant Menu</h2> {/* Cart Section */}
+      <h3 className="mb-4 text-center">Restaurant Menu</h3> {/* Cart Section */}
       {/* <div className="card mb-4">
         <div className="card-header">Cart ({cart.length})</div> 
         <div className="card-body">

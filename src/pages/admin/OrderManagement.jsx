@@ -25,7 +25,7 @@ export default function OrderManagement() {
       const { data } = await API.patch(`/api/orders/${orderId}/status`, {
         status,
       });
-
+      fetchOrders();
       setOrders((prev) =>
         prev.map((order) => (order._id === orderId ? data : order)),
       );

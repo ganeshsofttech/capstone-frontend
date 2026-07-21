@@ -15,7 +15,7 @@ function OrderCard({ order, onCancelOrder }) {
   };
 
   return (
-    <div className="card shadow-sm border-0 h-100">
+    <div className="card shadow-sm border-0 h-100 border-0">
       <div className="card-header bg-primary text-white d-flex justify-content-between align-items-center">
         <h6 className="mb-0">
           <i className="bi bi-receipt me-2"></i>

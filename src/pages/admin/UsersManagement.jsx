@@ -175,11 +175,15 @@ export default function UserManagement() {
                 </select>
               </div>
             </div>
-
-            <button type="submit" className="btn btn-success me-2">
-              {editingId ? "Update User" : "Create User"}
-            </button>
-
+            <div className="text-start mt-2">
+              <button
+                type="submit"
+                className="btn btn-success me-2"
+                style={{ width: "auto" }}
+              >
+                {editingId ? "Update User" : "Create User"}
+              </button>
+            </div>
             {editingId && (
               <button
                 type="button"
@@ -233,7 +237,7 @@ export default function UserManagement() {
 
                     <td>{new Date(user.createdAt).toLocaleDateString()}</td>
 
-                    <td>
+                    <td className="d-flex flex-nowrap">
                       <button
                         className="btn btn-warning btn-sm me-2"
                         onClick={() => handleEdit(user)}

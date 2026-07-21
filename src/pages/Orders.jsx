@@ -25,9 +25,9 @@ function Orders() {
   };
 
   return (
-    <div className="container py-5">
+    <div className="container py-4">
       <div className="text-center mb-4">
-        <h2 className="fw-bold">My Orders</h2>
+        <h3 className="mb-4 text-center">My Orders</h3>
         <p className="text-muted">View, track and manage your orders</p>
       </div>
 

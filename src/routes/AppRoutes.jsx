@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate, Outlet } from "react-router-dom";
 
 import Home from "../pages/Home";
 import Login from "../pages/Login";
@@ -21,14 +21,29 @@ import Cart from "../pages/Cart";
 export default function AppRoutes() {
   return (
     <Routes>
-      <Route path="/home" element={<Home />} />
-
+      
       <Route path="/login" element={<Login />} />
       <Route path="/" element={<Login />} />
       <Route path="/register" element={<Register />} />
 
-      <Route path="/menu" element={<Menu />} />
-
+      {/* <Route path="/home" element={<Home />} />
+      <Route path="/feedback" element={<Feedback />} />
+      <Route path="/cart" element={<Cart />} />
+      <Route path="/menu" element={<Menu />} /> */}
+      <Route
+        element={
+          <ProtectedRoute>
+            <Outlet />
+          </ProtectedRoute>
+        }
+      >
+        <Route path="/home" element={<Home />} />
+        <Route path="/menu" element={<Menu />} />
+        <Route path="/orders" element={<Orders />} />
+        <Route path="/reservations" element={<Reservations />} />
+        <Route path="/feedback" element={<Feedback />} />
+        <Route path="/cart" element={<Cart />} />
+      </Route>
       <Route
         path="/orders"
         element={
@@ -47,56 +62,52 @@ export default function AppRoutes() {
         }
       />
 
-      <Route path="/feedback" element={<Feedback />} />
 
-<Route path="/cart" element={<Cart />} />
 
-        <Route
-          path="/menuManagement"
-          element={
-            <ProtectedRoute role="Admin">
-              <MenuManagement />
-            </ProtectedRoute>
-          }
-        />
+      <Route
+        path="/menuManagement"
+        element={
+          <ProtectedRoute role="Admin">
+            <MenuManagement />
+          </ProtectedRoute>
+        }
+      />
 
-        <Route
-          path="/ordersManagement"
-          element={
-            <ProtectedRoute role="Admin">
-              <OrderManagement />
-            </ProtectedRoute>
-          }
-        />
+      <Route
+        path="/ordersManagement"
+        element={
+          <ProtectedRoute role="Admin">
+            <OrderManagement />
+          </ProtectedRoute>
+        }
+      />
 
-        <Route
-          path="/reservationsManagement"
-          element={
-            <ProtectedRoute role="Admin">
-              <ReservationManagement />
-            </ProtectedRoute>
-          }
-        />
+      <Route
+        path="/reservationsManagement"
+        element={
+          <ProtectedRoute role="Admin">
+            <ReservationManagement />
+          </ProtectedRoute>
+        }
+      />
 
-        <Route
-          path="/feedbackManagement"
-          element={
-            <ProtectedRoute role="Admin">
-              <FeedbackManagement />
-            </ProtectedRoute>
-          }
-        />
+      <Route
+        path="/feedbackManagement"
+        element={
+          <ProtectedRoute role="Admin">
+            <FeedbackManagement />
+          </ProtectedRoute>
+        }
+      />
 
-        <Route
-          path="/usersManagement"
-          element={
-            <ProtectedRoute role="Admin">
-              <UserManagement />
-            </ProtectedRoute>
-          }
-        />
-
-      
+      <Route
+        path="/usersManagement"
+        element={
+          <ProtectedRoute role="Admin">
+            <UserManagement />
+          </ProtectedRoute>
+        }
+      />
     </Routes>
   );
 }

@@ -34,10 +34,10 @@ function Reservations() {
         <div className="col-lg-6">
           <div className="card shadow border-0 rounded-4">
             <div className="card-header bg-primary text-white">
-              <h3 className="mb-0">
+              <h4  className="text-white text-center ">
                 <i className="bi bi-calendar-check me-2"></i>
                 My Reservations
-              </h3>
+              </h4>
             </div>
 
             <div className="card-body">

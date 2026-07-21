@@ -120,14 +120,14 @@ function Feedback() {
                 </div>
 
                 <div className="d-flex gap-2">
-                  <button type="submit" className="btn btn-primary">
+                  <button type="submit" className="btn btn-primary" style={{ width: "auto" }}> 
                     {editingId ? "Update Feedback" : "Submit Feedback"}
                   </button>
 
                   {editingId && (
                     <button
                       type="button"
-                      className="btn btn-secondary"
+                      className="btn btn-secondary" style={{ width: "auto" }}
                       onClick={() => {
                         setEditingId(null);
                         setFormData({
@@ -179,16 +179,16 @@ function Feedback() {
                           <p className="mb-0">{feedback.adminComment}</p>
                         </div>
                       )}
-                      <div>
+                      <div className="mt-3">
                         <button
-                          className="btn btn-outline-warning btn-sm me-2"
+                          className="btn btn-outline-warning btn-sm me-2" style={{ width: "auto" }}
                           onClick={() => handleEdit(feedback)}
                         >
                           Edit
                         </button>
 
                         <button
-                          className="btn btn-outline-danger btn-sm"
+                          className="btn btn-outline-danger btn-sm" style={{ width: "auto" }}
                           onClick={() => handleDelete(feedback._id)}
                         >
                           Delete

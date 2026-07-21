@@ -28,14 +28,12 @@ export default function MenuManagement() {
   }, []);
 
   const handleChange = (e) => {
-    const { name, value, type, checked } = e.target;
-
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value,
+      [e.target.name]:
+        e.target.type === "checkbox" ? e.target.checked : e.target.value,
     });
   };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     const menuData = new FormData();
@@ -125,146 +123,194 @@ export default function MenuManagement() {
     });
   };
 
+ 
   return (
-    <div className="container mt-4">
-      <h2>Menu Management</h2>
+    <div
+      className="container-fluid py-5">
+      <div className="row justify-content-center">
+        <div className="col-lg-10">
+          {/* Form Card */}
+          <div className="card shadow-lg border-0 mb-4">
+            <div className="card-body p-4">
+              <h2 className="text-center text-primary mb-4">Menu Management</h2>
 
-      <form onSubmit={handleSubmit} className="mb-4">
-        <div className="mb-2">
-          <input
-            type="text"
-            name="name"
-            placeholder="Menu Name"
-            value={formData.name}
-            onChange={handleChange}
-            className="form-control"
-            required
-          />
+              <form onSubmit={handleSubmit}>
+                <div className="row">
+                  <div className="col-md-6 mb-3">
+                    <input
+                      type="text"
+                      name="name"
+                      placeholder="Menu Name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      className="form-control"
+                      required
+                    />
+                  </div>
+
+                  <div className="col-md-6 mb-3">
+                    <input
+                      type="text"
+                      name="category"
+                      placeholder="Category"
+                      value={formData.category}
+                      onChange={handleChange}
+                      className="form-control"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className="mb-3">
+                  <textarea
+                    name="description"
+                    placeholder="Description"
+                    value={formData.description}
+                    onChange={handleChange}
+                    className="form-control"
+                    rows="3"
+                    required
+                  />
+                </div>
+
+                <div className="row">
+                  <div className="col-md-6 mb-3">
+                    <input
+                      type="number"
+                      name="price"
+                      placeholder="Price"
+                      value={formData.price}
+                      onChange={handleChange}
+                      className="form-control"
+                      required
+                    />
+                  </div>
+
+                  <div className="col-md-6 mb-3">
+                    {/* <label className="btn btn-outline-primary w-100"> */}
+                      {/* {formData.image
+                        ? formData.image
+                        : "📷 Select Item Image"} */}
+
+                      <input
+                        type="file"
+                        name="image"
+                        accept="image/*"
+                        
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            image: e.target.files[0],
+                          })
+                        }
+                      />
+                    {/* </label> */}
+                  </div>
+                </div>
+
+                <div className="form-check form-switch mb-4">
+                  <input
+                    type="checkbox"
+                    name="availability"
+                    checked={formData.availability}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        availability: e.target.checked,
+                      })
+                    }
+                    className="form-check-input"
+                  />
+
+                  <label className="form-check-label fw-bold">Available</label>
+                </div>
+
+                <div className="d-flex gap-2">
+                  <button type="submit" className="btn btn-primary">
+                    {editingId ? "Update Menu" : "Add Menu"}
+                  </button>
+
+                  {editingId && (
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      onClick={resetForm}
+                    >
+                      Cancel
+                    </button>
+                  )}
+                </div>
+              </form>
+            </div>
+          </div>
+
+          {/* Table Card */}
+          <div className="card shadow-lg border-0">
+            <div className="card-body">
+              <h4 className="mb-3">Menu List</h4>
+
+              <div className="table-responsive">
+                <table className="table table-hover align-middle">
+                  <thead className="table-dark">
+                    <tr>
+                      <th>Name</th>
+                      <th>Category</th>
+                      <th>Price</th>
+                      <th>Available</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    {menus.map((menu) => (
+                      <tr key={menu._id}>
+                        <td>{menu.name}</td>
+                        <td>{menu.category}</td>
+                        <td>₹{menu.price}</td>
+                        <td>
+                          <span
+                            className={`badge ${
+                              menu.availability ? "bg-success" : "bg-danger"
+                            }`}
+                          >
+                            {menu.availability ? "Yes" : "No"}
+                          </span>
+                        </td>
+
+                        <td>
+                          <div className="d-flex flex-nowrap">
+                            <button
+                              className="btn btn-warning btn-sm me-2"
+                              onClick={() => handleEdit(menu)}
+                            >
+                              Edit
+                            </button>
+
+                            <button
+                              className="btn btn-danger btn-sm"
+                              onClick={() => handleDelete(menu._id)}
+                            >
+                              Delete
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+
+                    {menus.length === 0 && (
+                      <tr>
+                        <td colSpan="5" className="text-center text-muted">
+                          No Menu Items Found
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
         </div>
-
-        <div className="mb-2">
-          <textarea
-            name="description"
-            placeholder="Description"
-            value={formData.description}
-            onChange={handleChange}
-            className="form-control"
-            required
-          />
-        </div>
-
-        <div className="mb-2">
-          <input
-            type="number"
-            name="price"
-            placeholder="Price"
-            value={formData.price}
-            onChange={handleChange}
-            className="form-control"
-            required
-          />
-        </div>
-
-        <div className="mb-2">
-          <input
-            type="text"
-            name="category"
-            placeholder="Category"
-            value={formData.category}
-            onChange={handleChange}
-            className="form-control"
-            required
-          />
-        </div>
-
-        <div className="mb-2">
-          {/* <input
-            type="text"
-            name="image"
-            placeholder="Image URL"
-            value={formData.image}
-            onChange={handleChange}
-            className="form-control"
-          /> */}
-          <input
-            type="file"
-            name="image"
-            accept="image/*"
-            onChange={(e) =>
-              setFormData({
-                ...formData,
-                image: e.target.files[0],
-              })
-            }
-            className="form-control"
-          />
-        </div>
-
-        <div className="form-check mb-3">
-          <input
-            type="checkbox"
-            name="availability"
-            checked={formData.availability}
-            onChange={handleChange}
-            className="form-check-input"
-          />
-
-          <label className="form-check-label">Available</label>
-        </div>
-
-        <button type="submit" className="btn btn-primary me-2">
-          {editingId ? "Update Menu" : "Add Menu"}
-        </button>
-
-        {editingId && (
-          <button
-            type="button"
-            className="btn btn-secondary"
-            onClick={resetForm}
-          >
-            Cancel
-          </button>
-        )}
-      </form>
-
-      <table className="table table-bordered table-striped">
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Category</th>
-            <th>Price</th>
-            <th>Available</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          {menus.map((menu) => (
-            <tr key={menu._id}>
-              <td>{menu.name}</td>
-              <td>{menu.category}</td>
-              <td>₹{menu.price}</td>
-              <td>{menu.availability ? "Yes" : "No"}</td>
-
-              <td>
-                <button
-                  className="btn btn-warning btn-sm me-2"
-                  onClick={() => handleEdit(menu)}
-                >
-                  Edit
-                </button>
-
-                <button
-                  className="btn btn-danger btn-sm"
-                  onClick={() => handleDelete(menu._id)}
-                >
-                  Delete
-                </button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      </div>
     </div>
   );
 }

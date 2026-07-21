@@ -233,7 +233,7 @@ export default function MenuManagement() {
                   {editingId && (
                     <button
                       type="button"
-                      className="btn btn-secondary"
+                      className="btn btn-secondary" style={{ width: "auto" }}
                       onClick={resetForm}
                     >
                       Cancel

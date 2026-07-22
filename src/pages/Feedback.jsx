@@ -71,6 +71,7 @@ function Feedback() {
   const handleDelete = (id) => {
     if (window.confirm("Delete this feedback?")) {
       dispatch(deleteFeedback(id));
+      dispatch(getFeedback());
     }
   };
 

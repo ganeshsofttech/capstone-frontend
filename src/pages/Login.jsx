@@ -28,7 +28,7 @@ const Login = () => {
       // Store user details (optional)
       localStorage.setItem("user", JSON.stringify(response.data.user));
       // alert("✅ Login successful.");
-      toast.success("Login successful!");
+      // toast.success("Login successful!");
       Swal.fire({
         icon: "success",
         title: "Login Successful",
@@ -39,7 +39,7 @@ const Login = () => {
       navigate("/home");
     } catch (error) {
       console.log(error);
-      toast.error(error.response?.data?.message || "Invalid credentials");
+      // toast.error(error.response?.data?.message || "Invalid credentials");
       Swal.fire({
         icon: "error",
         title: "Login Failed",

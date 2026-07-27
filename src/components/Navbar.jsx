@@ -29,7 +29,7 @@ export default function Navbar() {
     <nav className="navbar navbar-expand-lg navbar-dark shadow-sm">
       <div className="container">
         <NavLink className="navbar-brand fw-bold" to="/">
-           Capstone
+          Capstone
         </NavLink>
 
         <button
@@ -120,7 +120,7 @@ export default function Navbar() {
                 )}
               </ul>
 
-              <div className="ms-auto d-flex align-items-center text-nowrap">
+              {/* <div className="ms-auto d-flex align-items-center text-nowrap">
                 <span className="text-white me-3">
                   Welcome, <strong>{user?.name}</strong>
                   <span className="badge bg-primary ms-2">{user?.role}</span>
@@ -132,6 +132,48 @@ export default function Navbar() {
                 >
                   Logout
                 </button>
+              </div> */}
+              <div className="ms-auto dropdown">
+                <button
+                  className="btn btn-outline-light rounded-circle"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  <i className="bi bi-person-circle fs-4"></i>
+                </button>
+
+                <ul className="dropdown-menu dropdown-menu-end shadow">
+                  <li className="dropdown-header">
+                    <strong>{user?.name}</strong>
+                  </li>
+
+                  <li>
+                    <span className="dropdown-item-text">
+                      <strong>Role:</strong> {user?.role}
+                    </span>
+                  </li>
+
+                  <li>
+                    <span className="dropdown-item-text">
+                      <strong>Email:</strong> {user?.email}
+                    </span>
+                  </li>
+
+                  <li>
+                    <hr className="dropdown-divider" />
+                  </li>
+
+                  <li>
+                    <button
+                      className="dropdown-item text-danger"
+                      onClick={handleLogout}
+                    >
+                      <i className="bi bi-box-arrow-right me-2"></i>
+                      Logout
+                    </button>
+                  </li>
+                </ul>
               </div>
             </>
           )}

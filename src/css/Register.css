@@ -69,7 +69,7 @@ background: #f5f7fb;
 
 .input-group input:focus,
 .input-group select:focus {
-  border-color: #667eea;
+  border-color: #FC7044;
 }
 
 button {
@@ -81,7 +81,7 @@ button {
 
   border-radius: 8px;
 
-  background: #667eea;
+  background: #FC7044;
 
   color: white;
 
@@ -91,7 +91,7 @@ button {
 }
 
 button:hover {
-  background: #5563d6;
+  background: #FC7044;
 }
 
 .login-text {
@@ -103,7 +103,7 @@ button:hover {
 }
 
 .login-text span {
-  color: #667eea;
+  color: #FC7044;
 
   cursor: pointer;
 

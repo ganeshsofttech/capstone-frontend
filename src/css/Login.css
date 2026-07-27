@@ -63,7 +63,7 @@
 
 
 .input-group input:focus {
-  border-color: #667eea;
+  border-color: #FC7044;
 }
 
 
@@ -72,7 +72,7 @@ button {
   padding: 12px;
   border: none;
   border-radius: 8px;
-  background: #667eea;
+  background: #FC7044;
   color: white;
   font-size: 16px;
   cursor: pointer;
@@ -80,7 +80,7 @@ button {
 
 
 button:hover {
-  background: #5563d6;
+  background: #FC7044;
 }
 
 
@@ -92,7 +92,7 @@ button:hover {
 
 
 .register-text span {
-  color: #667eea;
+  color: #FC7044;
   cursor: pointer;
   font-weight: 600;
 }

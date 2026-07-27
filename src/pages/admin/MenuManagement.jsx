@@ -123,10 +123,8 @@ export default function MenuManagement() {
     });
   };
 
- 
   return (
-    <div
-      className="container-fluid py-5">
+    <div className="container-fluid py-5">
       <div className="row justify-content-center">
         <div className="col-lg-10">
           {/* Form Card */}
@@ -148,7 +146,7 @@ export default function MenuManagement() {
                     />
                   </div>
 
-                  <div className="col-md-6 mb-3">
+                  {/* <div className="col-md-6 mb-3">
                     <input
                       type="text"
                       name="category"
@@ -158,6 +156,23 @@ export default function MenuManagement() {
                       className="form-control"
                       required
                     />
+                  </div> */}
+                   <div className="col-md-6 mb-3">
+                  <select
+                    name="category"
+                    value={formData.category}
+                    onChange={handleChange}
+                    className="form-select"
+                    required
+                  >
+                    <option value="">Select Category</option>
+                    <option value="Veg">🟢 Veg</option>
+                    <option value="NonVeg">🔴 Non Veg</option>
+                    <option value="Beverages">🥤 Beverages</option>
+                    <option value="Desserts">🍰 Desserts</option>
+                    <option value="Starters">🍽️ Starters</option>
+                    <option value="Main Course">🍛 Main Course</option>
+                  </select>
                   </div>
                 </div>
 
@@ -188,22 +203,21 @@ export default function MenuManagement() {
 
                   <div className="col-md-6 mb-3">
                     {/* <label className="btn btn-outline-primary w-100"> */}
-                      {/* {formData.image
+                    {/* {formData.image
                         ? formData.image
                         : "📷 Select Item Image"} */}
 
-                      <input
-                        type="file"
-                        name="image"
-                        accept="image/*"
-                        
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            image: e.target.files[0],
-                          })
-                        }
-                      />
+                    <input
+                      type="file"
+                      name="image"
+                      accept="image/*"
+                      onChange={(e) =>
+                        setFormData({
+                          ...formData,
+                          image: e.target.files[0],
+                        })
+                      }
+                    />
                     {/* </label> */}
                   </div>
                 </div>
@@ -226,14 +240,19 @@ export default function MenuManagement() {
                 </div>
 
                 <div className="d-flex gap-2">
-                  <button type="submit" className="btn btn-primary" style={{ width: "auto" }}>
+                  <button
+                    type="submit"
+                    className="btn btn-primary"
+                    style={{ width: "auto" }}
+                  >
                     {editingId ? "Update Menu" : "Add Menu"}
                   </button>
 
                   {editingId && (
                     <button
                       type="button"
-                      className="btn btn-secondary" style={{ width: "auto" }}
+                      className="btn btn-secondary"
+                      style={{ width: "auto" }}
                       onClick={resetForm}
                     >
                       Cancel

@@ -8,7 +8,7 @@ function ReservationForm() {
   const [formData, setFormData] = useState({
     date: "",
     time: "",
-    tableNumber: "",
+    // tableNumber: "",
     guests: 1,
   });
   // const { error, success, loading } = useSelector((state) => state.reservation);
@@ -41,10 +41,10 @@ function ReservationForm() {
 
     if (!formData.time) return setError("Please select a reservation time.");
 
-    if (!formData.tableNumber) return setError("Please enter a table number.");
+    // if (!formData.tableNumber) return setError("Please enter a table number.");
 
-    if (Number(formData.tableNumber) < 1)
-      return setError("Table number must be greater than 0.");
+    // if (Number(formData.tableNumber) < 1)
+    //   return setError("Table number must be greater than 0.");
 
     if (Number(formData.guests) < 1)
       return setError("Guests must be at least 1.");
@@ -55,13 +55,15 @@ function ReservationForm() {
       const result = await dispatch(
         createReservation({
           ...formData,
-          tableNumber: Number(formData.tableNumber),
+          // tableNumber: Number(formData.tableNumber),
           guests: Number(formData.guests),
         }),
       ).unwrap();
 
-      setSuccess("Reservation booked successfully!");
-
+      // setSuccess("Reservation booked successfully!");
+      setSuccess(
+        `Reservation booked successfully! Your table number is ${result.reservation.tableNumber}`,
+      );
       setFormData({
         date: "",
         time: "",
@@ -116,7 +118,7 @@ function ReservationForm() {
                 </div>
 
                 <div className="row">
-                  <div className="col-md-6 mb-3">
+                  {/* <div className="col-md-6 mb-3">
                     <label className="form-label">Table Number</label>
 
                     <input
@@ -130,7 +132,7 @@ function ReservationForm() {
                       placeholder="Enter Table No."
                       required
                     />
-                  </div>
+                  </div> */}
 
                   <div className="col-md-6 mb-3">
                     <label className="form-label">Number of Guests</label>

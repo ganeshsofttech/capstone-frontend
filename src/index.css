@@ -64,14 +64,14 @@ body {
 
 /* Navbar */
 nav {
-  /* background-color: #1976d2; */
-      background:
+  background-color: #FC7044;
+      /* background:
   linear-gradient(
     135deg,
     #667eea,
     #764ba2
-  );
-  background-color: #ff5722;
+  ); */
+  /* background-color: #ff5722; */
   color: white;
   padding: 15px 25px;
 }
@@ -128,13 +128,13 @@ button {
 /* Footer */
 footer {
   width: 100%;
-  /* background-color: #1976d2; */
-    background:
+  background-color: #FC7044;
+    /* background:
   linear-gradient(
     135deg,
     #667eea,
     #764ba2
-  );
+  ); */
   color: white;
   text-align: center;
   padding: 15px;

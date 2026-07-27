@@ -7,7 +7,7 @@ function MenuCard({ item, onOrder }) {
       <img
         // src={pizza}
         // src = {`${import.meta.env.VITE_API_URL || "http://localhost:5000"}/uploads/pizza.jpg`}
-        src = {`${import.meta.env.VITE_API_URL || "http://localhost:5000"}${item.image}`}
+        src={`${import.meta.env.VITE_API_URL || "http://localhost:5000"}${item.image}`}
         alt={item.name}
         className="img-fluid w-100"
         style={{
@@ -23,8 +23,14 @@ function MenuCard({ item, onOrder }) {
         <p className="menu-description">{item.description}</p>
 
         <div className="menu-info">
-          <span className="category">{item.category}</span>
-
+          {/* <span className="category">{item.category}</span> */}
+          <span
+            className={`badge ${
+              item.category === "Veg" ? "bg-success" : "bg-danger"
+            }`}
+          >
+            {item.category === "Veg" ? "🟢 Veg" : "🔴 Non Veg"}
+          </span>
           <span className={item.availability ? "available" : "unavailable"}>
             {item.availability ? "Available" : "Out of Stock"}
           </span>

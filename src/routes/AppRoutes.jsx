@@ -18,14 +18,15 @@ import OrderManagement from "../pages/admin/OrderManagement";
 import ReservationManagement from "../pages/admin/ReservationManagement";
 import UserManagement from "../pages/admin/UsersManagement";
 import Cart from "../pages/Cart";
+import LandingPage from "../pages/LandingPage";
 export default function AppRoutes() {
   return (
     <Routes>
-      
+      <Route path="/" element={<LandingPage />} />
       <Route path="/login" element={<Login />} />
-      <Route path="/" element={<Login />} />
+      {/* <Route path="/" element={<Login />} /> */}
       <Route path="/register" element={<Register />} />
-
+      <Route path="/menu" element={<Menu />} />
       {/* <Route path="/home" element={<Home />} />
       <Route path="/feedback" element={<Feedback />} />
       <Route path="/cart" element={<Cart />} />
@@ -61,8 +62,6 @@ export default function AppRoutes() {
           </ProtectedRoute>
         }
       />
-
-
 
       <Route
         path="/menuManagement"

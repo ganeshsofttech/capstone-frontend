@@ -26,9 +26,9 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <nav className="navbar navbar-expand-lg navbar-dark shadow-sm">
       <div className="container">
-        <NavLink className="navbar-brand fw-bold" to="/home">
+        <NavLink className="navbar-brand fw-bold" to="/">
            Capstone
         </NavLink>
 
@@ -139,11 +139,15 @@ export default function Navbar() {
           {!token && (
             <ul className="navbar-nav ms-auto">
               <li className="nav-item">
-                <NavLink className="nav-link" to="/">
+                <NavLink className="nav-link" to="/login">
                   Login
                 </NavLink>
               </li>
-
+              <li className="nav-item">
+                <NavLink className="nav-link" to="/menu">
+                  Menu
+                </NavLink>
+              </li>
               <li className="nav-item">
                 <NavLink className="nav-link" to="/register">
                   Register

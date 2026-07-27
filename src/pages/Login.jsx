@@ -2,23 +2,22 @@ import { useState } from "react";
 import "../css/Login.css";
 import { useNavigate } from "react-router-dom";
 import api from "../api/axios";
+import { toast } from "react-toastify";
+import Swal from "sweetalert2";
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
-  
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     try {
-      const response = await api.post(
-        "/api/auth/login",
-        {
-          email,
-          password,
-        },
-      );
-      
+      const response = await api.post("/api/auth/login", {
+        email,
+        password,
+      });
+
       console.log(response.data);
       // Get token from API response
       const token = response.data.token;
@@ -27,17 +26,27 @@ const Login = () => {
       localStorage.setItem("token", token);
 
       // Store user details (optional)
-      localStorage.setItem(
-        "user",
-        JSON.stringify(response.data.user)
-      );
-      alert("✅ Login successful.");
+      localStorage.setItem("user", JSON.stringify(response.data.user));
+      // alert("✅ Login successful.");
+      toast.success("Login successful!");
+      Swal.fire({
+        icon: "success",
+        title: "Login Successful",
+        text: "Welcome back!",
+        confirmButtonColor: "#198754",
+      });
       window.dispatchEvent(new Event("storage"));
       navigate("/home");
     } catch (error) {
       console.log(error);
-
-      alert(error.response?.data?.message || "Invalid credentials");
+      toast.error(error.response?.data?.message || "Invalid credentials");
+      Swal.fire({
+        icon: "error",
+        title: "Login Failed",
+        text: error.response?.data?.message || "Invalid credentials",
+        confirmButtonColor: "#dc3545",
+      });
+      // alert(error.response?.data?.message || "Invalid credentials");
     }
   };
   // const logout = () => {

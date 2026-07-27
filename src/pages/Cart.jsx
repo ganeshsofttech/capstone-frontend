@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from "react-redux";
-
+import Swal from "sweetalert2";
 import {
   increaseQuantity,
   decreaseQuantity,
@@ -25,11 +25,21 @@ function Cart() {
 
       await dispatch(placeOrder(orderData)).unwrap();
 
-      alert("Order placed successfully");
+      Swal.fire({
+        icon: "success",
+        title: "Order",
+        text: "Order placed successfully!",
+        confirmButtonColor: "#198754",
+      });
 
       dispatch(clearCart());
     } catch (error) {
-      alert("Failed to place order");
+      Swal.fire({
+        icon: "error",
+        title: "Order",
+        text: error.response?.data?.message || "Failed to place order",
+        confirmButtonColor: "#dc3545",
+      });
     }
   };
 
@@ -92,14 +102,16 @@ function Cart() {
               <h3 className="text-success">Total: ₹{totalAmount}</h3>
 
               <button
-                className="btn btn-success me-2 mt-3" style={{ width: "auto" }}
+                className="btn btn-success me-2 mt-3"
+                style={{ width: "auto" }}
                 onClick={handlePlaceOrder}
               >
                 Place Order
               </button>
 
               <button
-                className="btn btn-outline-danger mt-3" style={{ width: "auto" }}
+                className="btn btn-outline-danger mt-3"
+                style={{ width: "auto" }}
                 onClick={() => dispatch(clearCart())}
               >
                 Clear Cart

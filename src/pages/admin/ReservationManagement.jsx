@@ -115,6 +115,10 @@ export default function ReservationManagement() {
                         <select
                           className="form-select form-select-sm"
                           value={reservation.reservationStatus}
+                          disabled={
+                            reservation.reservationStatus === "Cancelled" ||
+                            reservation.reservationStatus === "Completed"
+                          }
                           onChange={(e) =>
                             handleStatusChange(reservation._id, e.target.value)
                           }

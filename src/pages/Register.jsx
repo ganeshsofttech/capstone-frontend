@@ -103,7 +103,7 @@ const Register = () => {
             <label>Role</label>
 
             <select name="role" value={formData.role} onChange={handleChange}>
-              <option value="Admin">Admin</option>
+              {/* <option value="Admin">Admin</option> */}
               <option value="Customer">Customer</option>
             </select>
           </div>

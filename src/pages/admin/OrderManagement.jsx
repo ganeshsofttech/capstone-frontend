@@ -132,6 +132,10 @@ export default function OrderManagement() {
                         <select
                           className="form-select form-select-sm"
                           value={order.status}
+                          disabled={
+                            order.status === "Delivered" ||
+                            order.status === "Cancelled"
+                          }
                           onChange={(e) =>
                             updateStatus(order._id, e.target.value)
                           }

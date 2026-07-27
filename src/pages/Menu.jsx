@@ -6,11 +6,16 @@ import MenuCard from "../components/MenuCard";
 import { placeOrder } from "../features/orders/orderSlice";
 import { addToCart } from "../features/cart/cartSlice";
 import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import Swal from "sweetalert2";
+
 function Menu() {
   const dispatch = useDispatch();
-
+  const navigate = useNavigate();
   const { menus, loading } = useSelector((state) => state.menu);
   const [cart, setCart] = useState([]);
+  const [filter, setFilter] = useState("All");
+
   useEffect(() => {
     dispatch(getMenus());
   }, [dispatch]);
@@ -41,6 +46,10 @@ function Menu() {
     }
   };
   const handleAddToCart = (item) => {
+    const token = localStorage.getItem("token");
+    if (!token) {
+      navigate("/login");
+    }
     dispatch(addToCart(item));
   };
   const handlePlaceOrder = async () => {
@@ -52,11 +61,23 @@ function Menu() {
         })),
       };
       await dispatch(placeOrder(orderData)).unwrap();
-      alert("Order placed successfully!");
+      // alert("Order placed successfully!");
+      Swal.fire({
+        icon: "success",
+        title: "Order",
+        text: "Order placed successfully!",
+        confirmButtonColor: "#198754",
+      });
       setCart([]);
     } catch (error) {
       console.error(error);
-      alert("Failed to place order");
+      // alert("Failed to place order");
+      Swal.fire({
+        icon: "error",
+        title: "Order",
+        text: error.response?.data?.message || "Failed to place order",
+        confirmButtonColor: "#dc3545",
+      });
     }
   };
   const handleRemoveFromCart = (menuId) => {
@@ -252,15 +273,42 @@ function Menu() {
         </div>
       </div> */}
        {/* Menu Grid */}
+      <div className="d-flex justify-content-center mb-4 gap-2">
+        <button
+          className={`btn ${filter === "All" ? "btn-success" : "btn-outline-success"}`}
+          onClick={() => setFilter("All")}
+        >
+          All
+        </button>
+
+        <button
+          className={`btn ${filter === "Veg" ? "btn-success" : "btn-outline-success"}`}
+          onClick={() => setFilter("Veg")}
+        >
+          🟢 Veg
+        </button>
+
+        <button
+          className={`btn ${filter === "NonVeg" ? "btn-danger" : "btn-outline-danger"}`}
+          onClick={() => setFilter("NonVeg")}
+        >
+          🔴 Non Veg
+        </button>
+      </div>
       {loading ? (
         <h4>Loading Menu...</h4>
       ) : (
         <div className="row">
-          {menus.map((item) => (
-            <div key={item._id} className="col-md-4 mb-4">
-              <MenuCard item={item} onOrder={handleAddToCart} />
-            </div>
-          ))}
+          {menus
+            .filter((item) => {
+              if (filter === "All") return true;
+              return item.category === filter;
+            })
+            .map((item) => (
+              <div key={item._id} className="col-md-4 mb-4">
+                <MenuCard item={item} onOrder={handleAddToCart} />
+              </div>
+            ))}
         </div>
       )}
     </div>

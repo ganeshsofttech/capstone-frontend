@@ -84,6 +84,11 @@ export default function Navbar() {
                         Users
                       </NavLink>
                     </li>
+                    <li className="nav-item">
+                      <NavLink className="nav-link" to="/adminDashboard">
+                        Dashboard
+                      </NavLink>
+                    </li>
                   </>
                 ) : (
                   <>

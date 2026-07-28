@@ -107,6 +107,14 @@ export default function AppRoutes() {
           </ProtectedRoute>
         }
       />
+      <Route
+        path="/adminDashboard"
+        element={
+          <ProtectedRoute role="Admin">
+            <Dashboard />
+          </ProtectedRoute>
+        }
+      />
     </Routes>
   );
 }

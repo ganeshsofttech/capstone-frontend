@@ -58,7 +58,7 @@ function OrderCard({ order, onCancelOrder }) {
         </div>
       </div>
 
-      {order.status !== "Cancelled" && order.status !== "Delivered" && (
+      {order.status !== "Cancelled" && order.status !== "Delivered" && order.status !== "Ready"&& (
         <div className="card-footer bg-white border-0">
           <button
             className="btn btn-outline-danger w-100"
